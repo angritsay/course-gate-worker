@@ -1,0 +1,14 @@
+{
+  "name": "course-gate",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  // Create it with: npx wrangler kv namespace create GATE, then paste the id here.
+  "kv_namespaces": [{ "binding": "GATE", "id": "PASTE_YOUR_KV_NAMESPACE_ID" }],
+  "vars": {
+    "PROVIDER": "stripe",
+    "STRIPE_PRICE_ID": "price_PASTE_YOURS"
+  }
+  // Secrets, never here: npx wrangler secret put COOKIE_SECRET (and ADMIN_TOKEN, HOOK_TOKEN,
+  // STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, or LAVA_API_KEY and LAVA_BASIC for lava.top).
+}
