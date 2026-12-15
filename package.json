@@ -1,0 +1,14 @@
+{
+  "name": "course-gate-worker",
+  "version": "0.1.0",
+  "description": "Sell a course from a static site with one Cloudflare Worker.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "engines": { "node": ">=20" }
+}

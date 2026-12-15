@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening your course</title>
+<style>body{font:17px/1.55 system-ui,sans-serif;max-width:620px;margin:48px auto;padding:0 20px;color:#111}input,button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #bbb;min-height:44px}button{background:#111;color:#fff;border:0;cursor:pointer}form{display:flex;gap:8px;flex-wrap:wrap}.msg{color:#b3261e}.code{font:600 22px ui-monospace,monospace;letter-spacing:.05em}</style>
+</head>
+<body>
+<h1 id="h">Checking your payment…</h1>
+<p id="p">This usually takes a few seconds.</p>
+<p class="code" id="c"></p>
+<p><a id="go" href="/course/" hidden>Open the course</a></p>
+<script>const post=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.json());const t=new URLSearchParams(location.search).get('t');let n=0;async function tick(){const d=await post('/api/status',{t}).catch(()=>({}));if(d.paid&&!d.used){h.textContent='You are in.';p.textContent='Keep this spare code for a second device:';c.textContent=d.code||'';go.hidden=false;return}if(d.used){h.textContent='This link was already used';p.textContent=d.error;return}if(++n<40)setTimeout(tick,3000);else p.textContent='The payment has not arrived yet. Keep this page open or write to us.'}tick();</script>
+</body>
+</html>

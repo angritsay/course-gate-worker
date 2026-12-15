@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enter your code</title>
+<style>body{font:17px/1.55 system-ui,sans-serif;max-width:620px;margin:48px auto;padding:0 20px;color:#111}input,button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #bbb;min-height:44px}button{background:#111;color:#fff;border:0;cursor:pointer}form{display:flex;gap:8px;flex-wrap:wrap}.msg{color:#b3261e}.code{font:600 22px ui-monospace,monospace;letter-spacing:.05em}</style>
+</head>
+<body>
+<h1>Enter your code</h1>
+<p>A code opens the course once, on one device.</p>
+<form id="f"><input id="k" required placeholder="C-XXXX-XXXX" autocapitalize="characters"><button>Open the course</button></form>
+<p class="msg" id="m"></p>
+<p><a href="/buy/">Buy the course</a></p>
+<script>const post=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.json());f.onsubmit=async ev=>{ev.preventDefault();const d=await post('/api/redeem',{code:k.value}).catch(()=>({}));if(d.next)location.href=d.next;else m.textContent=d.error||'Something went wrong.'};</script>
+</body>
+</html>
